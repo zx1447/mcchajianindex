@@ -1,0 +1,17 @@
+name: deploy-cdn
+on:
+  push:
+    branches: [main]
+    paths: [index.js, package.json]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Cloudflare Pages
+        if: ${{ secrets.CF_API_TOKEN != '' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          command: pages deploy . --project-name=mcindex-4821 --branch=main
